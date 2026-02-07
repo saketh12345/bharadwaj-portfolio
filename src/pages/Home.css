@@ -1,0 +1,75 @@
+.home-page-3d {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+    background-color: #050505;
+}
+
+@keyframes softFadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.fade-in-title {
+    opacity: 0;
+    animation: softFadeIn 2.5s ease-out 0.5s forwards;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.fade-in-gallery {
+    opacity: 0;
+    animation: softFadeIn 3.5s ease-out 2.0s forwards;
+    will-change: opacity;
+}
+
+.gallery-container {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.title-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    mix-blend-mode: exclusion;
+    color: white;
+    z-index: 20;
+}
+
+.main-title {
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: 0;
+    max-width: 90%;
+}
+
+.footer-overlay {
+    position: fixed;
+    bottom: 3rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: monospace;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.4);
+    z-index: 20;
+}

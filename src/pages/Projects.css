@@ -1,0 +1,244 @@
+.projects-page {
+    padding-top: 140px;
+    padding-bottom: 100px;
+}
+
+.projects-header {
+    margin-bottom: 3rem;
+    text-align: left;
+    /* Aligns with the cleaner, editorial look */
+    max-width: 800px;
+}
+
+.projects-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    /* Force bright white */
+    opacity: 1 !important;
+    /* Ensure no opacity issues */
+}
+
+.projects-header p {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    /* Tighter gap for a cleaner look */
+    align-items: start;
+    /* Prevents stretching if content differs */
+}
+
+.project-card {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    /* Classic landscape ratio, very clean */
+    background: #111;
+    border-radius: 4px;
+    /* Subtle rounding */
+    opacity: 1;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+    transform: scale(1.05);
+    /* Slight initial scale to allow zoom out or in */
+}
+
+/* Hover Effects */
+.project-card:hover .project-img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 2.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay span {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-color);
+    margin-bottom: 0.75rem;
+    transform: translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-overlay h3 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    transform: translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.view-project {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: #fff;
+    transform: translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.project-card:hover .project-overlay span,
+.project-card:hover .project-overlay h3,
+.project-card:hover .view-project {
+    transform: translateY(0);
+}
+
+/* Modal Styles - keeping mostly same but refining alignment */
+.project-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3000;
+    background: var(--bg-color);
+    overflow-y: auto;
+}
+
+.modal-container {
+    padding: 10vh 5vw;
+}
+
+.close-btn {
+    position: fixed;
+    top: 3rem;
+    right: 3rem;
+    z-index: 3001;
+    mix-blend-mode: difference;
+    /* Ensures visibility */
+    transition: transform 0.3s ease;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.modal-text {
+    margin-bottom: 6rem;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.category-label {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.modal-text h2 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: 2.5rem;
+    line-height: 1;
+}
+
+.project-summary {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .projects-header {
+        margin-bottom: 4rem;
+    }
+
+    .project-card {
+        aspect-ratio: 1;
+        /* Square on mobile */
+    }
+
+    .project-overlay {
+        opacity: 1;
+        /* Always show overlay on mobile or use a different style */
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 60%);
+        padding: 1.5rem;
+    }
+
+    .project-overlay span,
+    .project-overlay h3,
+    .view-project {
+        transform: none;
+    }
+
+    .view-project {
+        display: none;
+        /* Simplify for mobile */
+    }
+
+    .modal-text {
+        text-align: left;
+    }
+
+    .project-summary {
+        margin: 0;
+    }
+}
